@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Healthy Home Report</title>
+<style>
+  :root{
+    --cream:#FBF7F0;--card:#FFFFFF;--green:#3DA35D;--green-deep:#2E7D46;--honey:#F6B93B;
+    --teal:#2FA8C9;--teal-deep:#1E85A1;--ink:#2B2A28;--ink-soft:#5f5c57;--line:#ece5d8;
+    --good:#46B87A;--watch:#F4B740;--fix:#F0785B;
+    --sans:"Poppins","Avenir Next","Segoe UI",system-ui,sans-serif;--round:18px;
+    --shadow:0 2px 4px rgba(43,42,40,.05),0 14px 40px rgba(43,42,40,.09);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  a{color:inherit}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+  .logo .dot{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#7fd39c,var(--green));box-shadow:inset 0 0 0 4px rgba(255,255,255,.5)}
+  .navlinks{display:flex;gap:26px;font-size:14px;font-weight:500;color:var(--ink-soft)}
+  .navlinks span{cursor:pointer}
+  .btn{background:var(--green);color:#fff;border:none;font-family:inherit;font-weight:600;font-size:15px;padding:12px 22px;border-radius:999px;cursor:pointer;box-shadow:0 6px 16px rgba(61,163,93,.28);transition:transform .12s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.honey{background:var(--honey);color:#4a3407;box-shadow:0 6px 16px rgba(246,185,59,.3)}
+  .hero{text-align:center;padding:40px 0 20px}
+  .pill{display:inline-block;background:#eaf6ee;color:var(--green-deep);font-weight:600;font-size:13px;padding:7px 16px;border-radius:999px;margin-bottom:22px}
+  .hero h1{font-size:46px;line-height:1.08;margin:0 auto 16px;max-width:16ch;font-weight:700;letter-spacing:-.5px}
+  .hero h1 em{font-style:normal;color:var(--green-deep)}
+  .hero p.sub{font-size:18px;color:var(--ink-soft);max-width:52ch;margin:0 auto 30px}
+  .capture{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+  .capture .fields{display:flex;flex-direction:column;gap:10px;background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:14px}
+  .capture input{border:1px solid var(--line);outline:none;font-family:inherit;font-size:16px;padding:13px 16px;border-radius:12px;background:#fff;color:var(--ink);width:100%}
+  .capture input:focus{border-color:var(--green)}
+  .capture input::placeholder{color:#a8a49c}
+  .capture button{width:100%}
+  .trust{margin-top:6px;font-size:13.5px;color:var(--ink-soft)}
+  .trust b{color:var(--teal-deep)}
+  .thanks{background:#eaf6ee;border:1px solid #cfe6d6;border-radius:22px;padding:26px;text-align:center;max-width:560px;margin:0 auto}
+  .thanks h4{margin:0 0 6px;color:var(--green-deep);font-size:20px}
+  .thanks p{margin:0;color:var(--ink-soft);font-size:15px}
+  #liveresult{max-width:560px;margin:18px auto 0}
+  .live{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:24px;text-align:left}
+  .live.loading{text-align:center;color:var(--ink-soft);font-size:15px}
+  .live .top{display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px}
+  .live .ob{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#7fd39c,var(--green-deep));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:0 0 auto}
+  .live .ob b{font-size:24px;line-height:1}.live .ob span{font-size:8px;letter-spacing:.12em;text-transform:uppercase;opacity:.9;margin-top:2px}
+  .live .top div.h{font-size:14px;color:var(--ink-soft)}
+  .live .top div.h strong{display:block;color:var(--ink);font-size:15px}
+  .live .lr{display:grid;grid-template-columns:64px 1fr 34px;align-items:center;gap:12px;font-size:14px;padding:7px 0}
+  .live .lr .lab{font-weight:600}
+  .live .lb{height:8px;border-radius:6px;background:#e8e2d5;overflow:hidden}.live .lb>i{display:block;height:100%;border-radius:6px}
+  .live .lr .lv{font-weight:700;text-align:right}
+  .live .bg-good{background:var(--good)}.live .bg-watch{background:var(--watch)}.live .bg-fix{background:var(--fix)}
+  .live .g-good{color:var(--good)}.live .g-watch{color:#c9901c}.live .g-fix{color:var(--fix)}
+  .live .locked{color:#a8a49c;font-style:italic}
+  .live .foot{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--green-deep);font-weight:600}
+  section{padding:56px 0}
+  .eyebrow{text-align:center;color:var(--teal-deep);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin-bottom:10px}
+  h2.sec{text-align:center;font-size:30px;margin:0 0 8px;font-weight:700;letter-spacing:-.3px}
+  p.seclead{text-align:center;color:var(--ink-soft);max-width:56ch;margin:0 auto 40px;font-size:16px}
+  .checks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .check{background:var(--card);border-radius:var(--round);padding:22px 16px;text-align:center;box-shadow:var(--shadow)}
+  .check .ic{width:46px;height:46px;border-radius:14px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:22px}
+  .check h4{margin:0 0 4px;font-size:16px}
+  .check p{margin:0;font-size:12.5px;color:var(--ink-soft)}
+  .i-air{background:#e7f4f8;color:var(--teal-deep)}.i-light{background:#fdf1d8;color:#c9901c}
+  .i-noise{background:#eaf6ee;color:var(--green-deep)}.i-water{background:#e7f4f8;color:var(--teal-deep)}
+  .i-radon{background:#fdeee9;color:#c8523a}.i-flood{background:#e7f1fb;color:#1e6fa5}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .step{background:var(--card);border-radius:var(--round);padding:26px;box-shadow:var(--shadow)}
+  .step .n{width:34px;height:34px;border-radius:50%;background:var(--honey);color:#4a3407;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .step h4{margin:0 0 6px;font-size:18px}
+  .step p{margin:0;font-size:14px;color:var(--ink-soft)}
+  .demo{background:linear-gradient(180deg,#eaf6ee 0%,var(--cream) 100%);border-radius:26px;padding:36px;box-shadow:var(--shadow)}
+  .demo-inner{display:grid;grid-template-columns:200px 1fr;gap:30px;align-items:center}
+  .scorecircle{width:170px;height:170px;border-radius:50%;background:conic-gradient(var(--good) 0 78%,#e8e2d5 78% 100%);display:flex;align-items:center;justify-content:center;margin:0 auto;box-shadow:var(--shadow)}
+  .scorecircle .inner{width:132px;height:132px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .scorecircle .g{font-size:44px;font-weight:700;color:var(--green-deep);line-height:1}
+  .scorecircle .l{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-top:4px}
+  .rows{display:flex;flex-direction:column;gap:11px}
+  .row{display:grid;grid-template-columns:70px 1fr 40px;align-items:center;gap:12px;font-size:14px}
+  .row .lab{font-weight:600}
+  .rbar{height:9px;border-radius:6px;background:#e8e2d5;overflow:hidden}
+  .rbar>i{display:block;height:100%;border-radius:6px}
+  .row .val{font-weight:700;text-align:right}
+  .diff{background:var(--ink);color:#f3efe6;border-radius:26px;padding:44px}
+  .diff h2{color:#fff;font-size:28px;margin:0 0 14px;text-align:center}
+  .diff .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+  .diff .d{background:rgba(255,255,255,.06);border-radius:16px;padding:22px}
+  .diff .d h4{margin:0 0 6px;color:var(--honey);font-size:16px}
+  .diff .d p{margin:0;font-size:13.5px;color:#cfc9bd;line-height:1.5}
+  .freeband{max-width:520px;margin:0 auto;background:var(--card);border-radius:22px;padding:36px;text-align:center;box-shadow:var(--shadow);border:2px solid var(--green)}
+  .freeband .tagbig{display:inline-block;background:#eaf6ee;color:var(--green-deep);font-weight:700;font-size:14px;letter-spacing:.04em;padding:7px 18px;border-radius:999px;margin-bottom:16px}
+  .freeband h3{font-size:26px;margin:0 0 6px;font-weight:700}
+  .freeband p.small{color:var(--ink-soft);font-size:15px;margin:0 0 20px}
+  .freeband ul{list-style:none;padding:0;margin:0 0 22px;text-align:left}
+  .freeband li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px;display:flex;gap:10px}
+  .freeband li::before{content:"✓";color:var(--green);font-weight:700}
+  footer{text-align:center;padding:40px 24px 60px;color:var(--ink-soft);font-size:12.5px;line-height:1.6}
+  footer .disc{max-width:70ch;margin:0 auto 14px}
+  @media(max-width:820px){
+    .checks{grid-template-columns:repeat(2,1fr)}
+    .steps,.diff .grid{grid-template-columns:1fr}
+    .demo-inner{grid-template-columns:1fr}
+    .hero h1{font-size:34px}.navlinks{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- Hidden static forms so Netlify detects them at build/deploy time -->
+<form name="report-request" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="text" name="address"><input type="email" name="email"><input name="bot-field">
+</form>
+
+<div class="wrap">
+
+  <nav>
+    <div class="logo"><span class="dot"></span> The Healthy Home Report</div>
+    <div class="navlinks"><span onclick="scrollTo0('how')">How it works</span><span onclick="scrollTo0('checks')">What we check</span><span onclick="scrollTo0('sample')">Sample</span><span onclick="scrollTo0('get')">Get yours</span></div>
+    <button class="btn" onclick="scrollTo0('get')">Check my address</button>
+  </nav>
+
+  <div class="hero">
+    <span class="pill">Made for parents buying their next home</span>
+    <h1>Is this house actually <em>healthy</em> for your kids?</h1>
+    <p class="sub">Type your address and email. We read the air, light, noise, water, radon, and flood risk around it, then send you the three things actually worth fixing — in plain English.</p>
+
+    <form class="capture" name="report-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="return handleLiveScore(this)">
+      <input type="hidden" name="form-name" value="report-request">
+      <input type="hidden" name="source" value="hero">
+      <p hidden><label>Skip: <input name="bot-field"></label></p>
+      <div class="fields">
+        <input type="text" name="address" placeholder="312 Alder Street, Portland, OR 97210" required aria-label="Home address">
+        <input type="email" name="email" placeholder="you@email.com" required aria-label="Email">
+        <button class="btn honey" type="submit">See my score &amp; send report →</button>
+      </div>
+    </form>
+    <p class="trust">Free right now · Built from <b>EPA, FEMA, DOT &amp; NREL</b> data · No spam</p>
+    <div id="liveresult"></div>
+  </div>
+
+  <section id="checks">
+    <div class="eyebrow">What we check</div>
+    <h2 class="sec">Six things a listing never tells you</h2>
+    <p class="seclead">Square footage and school ratings are everywhere. Whether the house will help your family breathe, sleep, and drink well is not.</p>
+    <div class="checks">
+      <div class="check"><div class="ic i-air">🌬️</div><h4>Air</h4><p>Outdoor air quality &amp; smoke-day risk</p></div>
+      <div class="check"><div class="ic i-light">☀️</div><h4>Light</h4><p>Natural daylight &amp; overheating</p></div>
+      <div class="check"><div class="ic i-noise">🔊</div><h4>Noise</h4><p>Traffic, rail &amp; flight-path sound</p></div>
+      <div class="check"><div class="ic i-water">💧</div><h4>Water</h4><p>Drinking supply &amp; contaminants</p></div>
+      <div class="check"><div class="ic i-radon">🏠</div><h4>Radon</h4><p>Soil-gas risk &amp; what to test</p></div>
+      <div class="check"><div class="ic i-flood">🌊</div><h4>Flood</h4><p>FEMA flood zone &amp; insurance</p></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="eyebrow">How it works</div>
+    <h2 class="sec">A real report, not a wall of data</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h4>Send your address</h4><p>Drop your address and email — no account, no spam.</p></div>
+      <div class="step"><div class="n">2</div><h4>We do the digging</h4><p>We pull several government and mapping sources and turn them into one honest picture.</p></div>
+      <div class="step"><div class="n">3</div><h4>Get your fix-it plan</h4><p>A beautiful report with the three things worth doing, what each costs, and what to ignore.</p></div>
+    </div>
+  </section>
+
+  <section id="sample">
+    <div class="eyebrow">Sample</div>
+    <h2 class="sec">312 Alder Street, Portland</h2>
+    <p class="seclead">Here's what lands in your inbox. Illustrative data shown.</p>
+    <div class="demo">
+      <div class="demo-inner">
+        <div class="scorecircle"><div class="inner"><div class="g">B+</div><div class="l">Healthy Home</div></div></div>
+        <div class="rows">
+          <div class="row"><span class="lab">Air</span><span class="rbar"><i style="width:88%;background:var(--good)"></i></span><span class="val" style="color:var(--good)">A−</span></div>
+          <div class="row"><span class="lab">Light</span><span class="rbar"><i style="width:74%;background:var(--good)"></i></span><span class="val" style="color:var(--good)">B</span></div>
+          <div class="row"><span class="lab">Noise</span><span class="rbar"><i style="width:56%;background:var(--watch)"></i></span><span class="val" style="color:#c9901c">C+</span></div>
+          <div class="row"><span class="lab">Water</span><span class="rbar"><i style="width:94%;background:var(--good)"></i></span><span class="val" style="color:var(--good)">A</span></div>
+          <div class="row"><span class="lab">Radon</span><span class="rbar"><i style="width:50%;background:var(--watch)"></i></span><span class="val" style="color:#c9901c">Test</span></div>
+          <div class="row"><span class="lab">Flood</span><span class="rbar"><i style="width:90%;background:var(--good)"></i></span><span class="val" style="color:var(--good)">Low</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="diff">
+      <h2>Why a number isn't enough</h2>
+      <div class="grid">
+        <div class="d"><h4>Six signals, one clear picture</h4><p>Air, light, noise, water, radon, and flood — pulled from several sources and translated into what to actually do, not a pile of data to decode yourself.</p></div>
+        <div class="d"><h4>We tell you what we can't know</h4><p>No home report can read radon from an address. We say so, and tell you exactly what to test — then send the $15 kit if you want it.</p></div>
+        <div class="d"><h4>Written for the humans inside</h4><p>Not resale value. Not energy bills. Whether the nursery gets afternoon heat and whether the water is safe for a toddler.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="get">
+    <div class="eyebrow">Get yours</div>
+    <h2 class="sec">One honest report</h2>
+    <div class="freeband">
+      <span class="tagbig">Free while we're just getting started</span>
+      <h3>Your full report, no charge</h3>
+      <p class="small">Type your address and email and we'll send the whole thing. No credit card, no catch — we're building this in the open.</p>
+      <ul>
+        <li>Full six-category health score</li>
+        <li>Your three things worth fixing, with real costs</li>
+        <li>What to test and what to ignore</li>
+        <li>Delivered to your inbox within 48 hours</li>
+      </ul>
+      <form class="capture" name="report-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="return handleCapture(this)">
+        <input type="hidden" name="form-name" value="report-request">
+        <input type="hidden" name="source" value="footer">
+        <p hidden><label>Skip: <input name="bot-field"></label></p>
+        <div class="fields">
+          <input type="text" name="address" placeholder="Your home address" required aria-label="Home address">
+          <input type="email" name="email" placeholder="you@email.com" required aria-label="Email">
+          <button class="btn honey" type="submit">Send my free report</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p class="disc">The Healthy Home Report is a screening built from public environmental data for an address and its surrounding area. It is not a home inspection, a lab test, or medical advice. Radon, water, and indoor air can only be confirmed by testing the actual home.</p>
+    <p>© 2026 The Healthy Home Report · Data: AirNow (EPA) · DOT Noise Map · EPA SDWIS · EPA Radon Zones · FEMA NFHL · NREL / Google Solar</p>
+  </footer>
+
+</div>
+
+<script>
+  function scrollTo0(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});}
+
+  // Submits to Netlify Forms via AJAX and shows an inline thank-you.
+  function handleCapture(form){
+    var data=new FormData(form);
+    var body=new URLSearchParams(data).toString();
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body})
+      .then(function(){showThanks(form);})
+      .catch(function(){showThanks(form);}); // still thank them; check Netlify Forms for the record
+    return false; // prevent normal navigation
+  }
+  function showThanks(form){
+    var t=document.createElement('div');
+    t.className='thanks';
+    t.innerHTML='<h4>Got it — thank you!</h4><p>Your report is on the way. Look for it in your inbox within 48 hours.</p>';
+    form.parentNode.replaceChild(t,form);
+    t.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+
+  // Hero flow: capture the email AND show a live preview score from the serverless function.
+  function handleLiveScore(form){
+    var address=form.address.value;
+    var email=form.email.value;
+    // 1) capture the lead (same Netlify Forms POST as the footer form)
+    var body=new URLSearchParams(new FormData(form)).toString();
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body}).catch(function(){});
+    // 1b) email the full report to the visitor (fire and forget)
+    fetch('/.netlify/functions/send-report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({address:address,email:email})}).catch(function(){});
+    // 2) fetch the live preview score
+    var box=document.getElementById('liveresult');
+    box.innerHTML='<div class="live loading">Reading the neighborhood around that address…</div>';
+    box.firstChild.scrollIntoView({behavior:'smooth',block:'center'});
+    fetch('/.netlify/functions/score?address='+encodeURIComponent(address))
+      .then(function(r){return r.json();})
+      .then(function(d){renderLive(box,d);})
+      .catch(function(){renderLive(box,{ok:false});});
+    return false;
+  }
+
+  function gradeRow(label,s){
+    if(!s||s.pending) return '<div class="lr"><span class="lab">'+label+'</span>'
+      +'<span class="lb"><i class="bg-watch" style="width:30%"></i></span>'
+      +'<span class="lv locked">…</span></div>';
+    return '<div class="lr"><span class="lab">'+label+'</span>'
+      +'<span class="lb"><i class="bg-'+s.css+'" style="width:'+s.width+'%"></i></span>'
+      +'<span class="lv g-'+s.css+'">'+s.letter+'</span></div>';
+  }
+
+  function renderLive(box,d){
+    if(!d||!d.ok){
+      box.innerHTML='<div class="live"><div class="foot" style="border:none;padding:0;margin:0">'
+        +'Thanks — your full report is on its way. (We couldn\'t generate a live preview for that address, '
+        +'but your six-category report will arrive by email within 48 hours.)</div></div>';
+      return;
+    }
+    var s=d.scores||{};
+    box.innerHTML='<div class="live">'
+      +'<div class="top"><div class="ob"><b>'+(d.overall||'—')+'</b><span>Preview</span></div>'
+      +'<div class="h"><strong>'+(d.matched||'Your address')+'</strong>A quick read on four of the six signals.</div></div>'
+      +gradeRow('Air',s.air)
+      +gradeRow('Noise',s.noise)
+      +gradeRow('Light',s.light)
+      +gradeRow('Flood',s.flood)
+      +'<div class="lr"><span class="lab">Water</span><span class="lb"></span><span class="lv locked">report</span></div>'
+      +'<div class="lr"><span class="lab">Radon</span><span class="lb"></span><span class="lv locked">report</span></div>'
+      +'<div class="foot">Your full six-category report — with your three fixes — is on its way to your inbox.</div></div>';
+    box.firstChild.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+</script>
+</body>
+</html>
